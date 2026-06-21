@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom Flower Shop</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+
+    background-image:url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1200");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+
+header{
+    background:#ff4f81;
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    color:white;
+    font-size:30px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-size:18px;
+}
+
+nav a:hover{
+    color:#ffe5ee;
+}
+
+
+.home,
+.products,
+.about,
+.choose,
+.contact{
+    padding:60px 8%;
+    position:relative;
+}
+
+.home::before,
+.products::before,
+.about::before,
+.choose::before,
+.contact::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(255,255,255,0.6);
+    z-index:0;
+}
+
+.home>*,
+.products>*,
+.about>*,
+.choose>*,
+.contact>*{
+    position:relative;
+    z-index:1;
+}
+
+
+.home{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+}
+
+.content h1{
+    font-size:60px;
+    color:#ff4f81;
+}
+
+.content p{
+    margin:20px 0;
+    line-height:1.8;
+    color:#333;
+}
+
+.btn{
+    background:#ff4f81;
+    color:white;
+    text-decoration:none;
+    padding:12px 25px;
+    border-radius:30px;
+}
+
+
+.heading{
+    text-align:center;
+    color:#ff4f81;
+    font-size:40px;
+    margin-bottom:40px;
+}
+
+
+.box-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.box{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.box img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.box h3{
+    margin:15px 0;
+}
+
+.price{
+    color:#ff4f81;
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+button{
+    background:#ff4f81;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:25px;
+    cursor:pointer;
+}
+
+.choose{
+    padding:60px 8%;
+    text-align:center;
+    position:relative;
+}
+
+.choose-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    margin-top:40px;
+}
+
+.choose-box{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:0.4s;
+}
+
+.choose-box h3{
+    color:#ff4f81;
+    margin-bottom:15px;
+}
+
+.choose-box p{
+    color:#555;
+    line-height:1.7;
+}
+
+.choose-box:hover{
+    background:#ff4f81;
+    transform:translateY(-10px);
+}
+
+.choose-box:hover h3,
+.choose-box:hover p{
+    color:white;
+}
+
+
+.about{
+    text-align:center;
+}
+
+.about p{
+    font-size:18px;
+    line-height:1.8;
+    color:#333;
+}
+
+
+.contact form{
+    max-width:500px;
+    margin:auto;
+}
+
+.contact input,
+.contact textarea{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+}
+
+.contact button{
+    width:100%;
+}
+
+
+footer{
+    background:#ff4f81;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:auto;
+}
+
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+}
+
+nav{
+    margin-top:15px;
+}
+
+.home{
+    text-align:center;
+}
+
+.content h1{
+    font-size:40px;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🌸 Bloom Shop</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#products">Flowers</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="home">
+<div class="content">
+<h1>Fresh Flowers Everyday</h1>
+
+<p>
+Beautiful flowers for every occasion. Explore our premium collection of roses, tulips, lilies and sunflowers with attractive prices.
+</p>
+
+<a href="#products" class="btn">Shop Now</a>
+</div>
+</section>
+
+<section class="products" id="products">
+<h1 class="heading">Featured Flowers</h1>
+
+<div class="box-container">
+    <div class="box">
+<img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=500">
+<h3>Orchids</h3>
+<div class="price">₹899</div>
+<button onclick="addCart('Orchids')">Add to Cart</button>
+</div>
+
+<div class="box">
+<img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=500">
+<h3>Daisies</h3>
+<div class="price">₹549</div>
+<button onclick="addCart('Daisies')">Add to Cart</button>
+</div>
+
+<div class="box">
+<img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=500">
+<h3>Carnations</h3>
+<div class="price">₹649</div>
+<button onclick="addCart('Carnations')">Add to Cart</button>
+</div>
+
+<div class="box">
+<img src="https://images.unsplash.com/photo-1527061011665-3652c757a4d4?w=500">
+<h3>Lavender Flowers</h3>
+<div class="price">₹799</div>
+<button onclick="addCart('Lavender Flowers')">Add to Cart</button>
+</div>
+
+<div class="box">
+<img src="https://images.unsplash.com/photo-1455659817273-f96807779a8a?w=500">
+<h3>Peonies</h3>
+<div class="price">₹999</div>
+<button onclick="addCart('Peonies')">Add to Cart</button>
+</div>
+
+<div class="box">
+<img src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?w=500">
+<h3>Mixed Bouquet</h3>
+<div class="price">₹1299</div>
+<button onclick="addCart('Mixed Bouquet')">Add to Cart</button>
+</div>
+
+<div class="box">
+<img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=500">
+<h3>Gerbera Flowers</h3>
+<div class="price">₹599</div>
+<button onclick="addCart('Gerbera Flowers')">Add to Cart</button>
+</div>
+
+<div class="box">
+<img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=500">
+<h3>Jasmine Flowers</h3>
+<div class="price">₹399</div>
+<button onclick="addCart('Jasmine Flowers')">Add to Cart</button>
+</div>
+<div class="box">
+    <img src="https://images.unsplash.com/photo-1468327768560-75b778cbb551?w=500">
+    <h3>White Lily Bouquet</h3>
+    <div class="price">₹799</div>
+    <button onclick="addCart('White Lily Bouquet')">Add to Cart</button>
+</div>
+
+<div class="box">
+    <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=500">
+    <h3>Red Rose Bouquet</h3>
+    <div class="price">₹599</div>
+    <button onclick="addCart('Red Rose Bouquet')">Add to Cart</button>
+</div>
+
+<div class="box">
+    <img src="https://images.unsplash.com/photo-1470509037663-253afd7f0f51?w=500">
+    <h3>Sunflower Basket</h3>
+    <div class="price">₹899</div>
+    <button onclick="addCart('Sunflower Basket')">Add to Cart</button>
+</div>
+
+<div class="box">
+    <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=500">
+    <h3>Pink Tulips</h3>
+    <div class="price">₹699</div>
+    <button onclick="addCart('Pink Tulips')">Add to Cart</button>
+</div>
+
+<div class="box">
+    <img src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc?w=500">
+    <h3>Purple Lavender</h3>
+    <div class="price">₹749</div>
+    <button onclick="addCart('Purple Lavender')">Add to Cart</button>
+</div>
+
+<div class="box">
+    <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=500">
+    <h3>Daisy Bouquet</h3>
+    <div class="price">₹549</div>
+    <button onclick="addCart('Daisy Bouquet')">Add to Cart</button>
+</div>
+
+<div class="box">
+    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=500">
+    <h3>Mixed Flower Basket</h3>
+    <div class="price">₹1199</div>
+    <button onclick="addCart('Mixed Flower Basket')">Add to Cart</button>
+</div>
+
+<div class="box">
+    <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=500">
+    <h3>Orchid Arrangement</h3>
+    <div class="price">₹999</div>
+    <button onclick="addCart('Orchid Arrangement')">Add to Cart</button>
+</div>
+
+<div class="box">
+<img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=500">
+<h3>Red Roses</h3>
+<div class="price">₹499</div>
+<button onclick="addCart('Red Roses')">Add to Cart</button>
+</div>
+
+<div class="box">
+<img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=500">
+<h3>Pink Tulips</h3>
+<div class="price">₹599</div>
+<button onclick="addCart('Pink Tulips')">Add to Cart</button>
+</div>
+
+<div class="box">
+<img src="https://images.unsplash.com/photo-1468327768560-75b778cbb551?w=500">
+<h3>White Lilies</h3>
+<div class="price">₹699</div>
+<button onclick="addCart('White Lilies')">Add to Cart</button>
+</div>
+
+<div class="box">
+<img src="https://images.unsplash.com/photo-1470509037663-253afd7f0f51?w=500">
+<h3>Sunflowers</h3>
+<div class="price">₹799</div>
+<button onclick="addCart('Sunflowers')">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<section class="about" id="about">
+<h1 class="heading">About Us</h1>
+
+<p>
+Bloom Flower Shop is dedicated to spreading happiness through the beauty of flowers. We offer a stunning collection of fresh blooms and creative floral arrangements for every occasion. Our goal is to provide customers with high-quality flowers and a delightful shopping experience, making every celebration more colorful and memorable.
+</p>
+</section>
+<section class="choose">
+<h1 class="heading">Why Choose Us?</h1>
+
+<p>🌸 Fresh Flowers Daily</p>
+<p>🚚 Fast Delivery</p>
+<p>💐 Premium Quality</p>
+<p>💳 Secure Payment</p>
+<p>😊 24/7 Customer Support</p>
+
+</section>
+
+<section class="contact" id="contact">
+<h1 class="heading">Contact Us</h1>
+
+<form>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea rows="6" placeholder="Your Message"></textarea>
+<button type="submit">Send Message</button>
+</form>
+</section>
+
+<footer>
+© 2026 Bloom Flower Shop | All Rights Reserved
+</footer>
+
+<script>
+function addCart(flower){
+    alert(flower + " added to cart successfully!");
+}
+</script>
+
+</body>
+</html>
